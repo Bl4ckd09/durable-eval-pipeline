@@ -179,7 +179,7 @@ async def crash_worker(handle, worker):
 
 
 async def approve_and_wait(handle, worker):
-    async with asyncio.timeout(1800):
+    async with asyncio.timeout(5400):
         while True:
             check_running(worker)
             if (

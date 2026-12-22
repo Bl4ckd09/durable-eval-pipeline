@@ -1,0 +1,2045 @@
+{
+  "interrupted_batch": {
+    "activity_id": "dev:baseline:5",
+    "scheduled_event_id": 35,
+    "attempt": 1,
+    "identity": "worker-1",
+    "state": "PENDING_ACTIVITY_STATE_STARTED",
+    "last_started_time": "2026-12-22T06:56:12.365273Z",
+    "worker_pid": 90891
+  },
+  "interrupted_batch_recovered": true,
+  "completed_before_kill": [
+    "dev:baseline:0",
+    "dev:baseline:1",
+    "dev:baseline:2",
+    "dev:baseline:3",
+    "dev:baseline:4"
+  ],
+  "completed_batches_by_worker": {
+    "worker-1": 5,
+    "worker-2": 43
+  },
+  "batches_completed_exactly_once": 48,
+  "worker_1_completed_batch_rerun": false,
+  "lost_completed_batches": [],
+  "rerun_completed_batches": [],
+  "score_batches": [
+    {
+      "activity_id": "dev:baseline:0",
+      "scheduled_event_id": 5,
+      "starts": [
+        {
+          "event_id": 6,
+          "identity": "worker-1",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 7,
+          "identity": "worker-1",
+          "started_event_id": 6
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:1",
+      "scheduled_event_id": 11,
+      "starts": [
+        {
+          "event_id": 12,
+          "identity": "worker-1",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 13,
+          "identity": "worker-1",
+          "started_event_id": 12
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:2",
+      "scheduled_event_id": 17,
+      "starts": [
+        {
+          "event_id": 18,
+          "identity": "worker-1",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 19,
+          "identity": "worker-1",
+          "started_event_id": 18
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:3",
+      "scheduled_event_id": 23,
+      "starts": [
+        {
+          "event_id": 24,
+          "identity": "worker-1",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 25,
+          "identity": "worker-1",
+          "started_event_id": 24
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:4",
+      "scheduled_event_id": 29,
+      "starts": [
+        {
+          "event_id": 30,
+          "identity": "worker-1",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 31,
+          "identity": "worker-1",
+          "started_event_id": 30
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:5",
+      "scheduled_event_id": 35,
+      "starts": [
+        {
+          "event_id": 36,
+          "identity": "worker-2",
+          "attempt": 2
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 37,
+          "identity": "worker-2",
+          "started_event_id": 36
+        }
+      ],
+      "last_attempt": 2
+    },
+    {
+      "activity_id": "dev:baseline:6",
+      "scheduled_event_id": 41,
+      "starts": [
+        {
+          "event_id": 42,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 43,
+          "identity": "worker-2",
+          "started_event_id": 42
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:baseline:7",
+      "scheduled_event_id": 47,
+      "starts": [
+        {
+          "event_id": 48,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 49,
+          "identity": "worker-2",
+          "started_event_id": 48
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:0",
+      "scheduled_event_id": 53,
+      "starts": [
+        {
+          "event_id": 54,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 55,
+          "identity": "worker-2",
+          "started_event_id": 54
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:1",
+      "scheduled_event_id": 59,
+      "starts": [
+        {
+          "event_id": 60,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 61,
+          "identity": "worker-2",
+          "started_event_id": 60
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:2",
+      "scheduled_event_id": 65,
+      "starts": [
+        {
+          "event_id": 66,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 67,
+          "identity": "worker-2",
+          "started_event_id": 66
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:3",
+      "scheduled_event_id": 71,
+      "starts": [
+        {
+          "event_id": 72,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 73,
+          "identity": "worker-2",
+          "started_event_id": 72
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:4",
+      "scheduled_event_id": 77,
+      "starts": [
+        {
+          "event_id": 78,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 79,
+          "identity": "worker-2",
+          "started_event_id": 78
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:5",
+      "scheduled_event_id": 83,
+      "starts": [
+        {
+          "event_id": 84,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 85,
+          "identity": "worker-2",
+          "started_event_id": 84
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:6",
+      "scheduled_event_id": 89,
+      "starts": [
+        {
+          "event_id": 90,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 91,
+          "identity": "worker-2",
+          "started_event_id": 90
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:definitions:7",
+      "scheduled_event_id": 95,
+      "starts": [
+        {
+          "event_id": 96,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 97,
+          "identity": "worker-2",
+          "started_event_id": 96
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:0",
+      "scheduled_event_id": 101,
+      "starts": [
+        {
+          "event_id": 102,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 103,
+          "identity": "worker-2",
+          "started_event_id": 102
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:1",
+      "scheduled_event_id": 107,
+      "starts": [
+        {
+          "event_id": 108,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 109,
+          "identity": "worker-2",
+          "started_event_id": 108
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:2",
+      "scheduled_event_id": 113,
+      "starts": [
+        {
+          "event_id": 114,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 115,
+          "identity": "worker-2",
+          "started_event_id": 114
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:3",
+      "scheduled_event_id": 119,
+      "starts": [
+        {
+          "event_id": 120,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 121,
+          "identity": "worker-2",
+          "started_event_id": 120
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:4",
+      "scheduled_event_id": 125,
+      "starts": [
+        {
+          "event_id": 126,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 127,
+          "identity": "worker-2",
+          "started_event_id": 126
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:5",
+      "scheduled_event_id": 131,
+      "starts": [
+        {
+          "event_id": 132,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 133,
+          "identity": "worker-2",
+          "started_event_id": 132
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:6",
+      "scheduled_event_id": 137,
+      "starts": [
+        {
+          "event_id": 138,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 139,
+          "identity": "worker-2",
+          "started_event_id": 138
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:few_shot:7",
+      "scheduled_event_id": 143,
+      "starts": [
+        {
+          "event_id": 144,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 145,
+          "identity": "worker-2",
+          "started_event_id": 144
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:0",
+      "scheduled_event_id": 149,
+      "starts": [
+        {
+          "event_id": 150,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 151,
+          "identity": "worker-2",
+          "started_event_id": 150
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:1",
+      "scheduled_event_id": 155,
+      "starts": [
+        {
+          "event_id": 156,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 157,
+          "identity": "worker-2",
+          "started_event_id": 156
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:2",
+      "scheduled_event_id": 161,
+      "starts": [
+        {
+          "event_id": 162,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 163,
+          "identity": "worker-2",
+          "started_event_id": 162
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:3",
+      "scheduled_event_id": 167,
+      "starts": [
+        {
+          "event_id": 168,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 169,
+          "identity": "worker-2",
+          "started_event_id": 168
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:4",
+      "scheduled_event_id": 173,
+      "starts": [
+        {
+          "event_id": 174,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 175,
+          "identity": "worker-2",
+          "started_event_id": 174
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:5",
+      "scheduled_event_id": 179,
+      "starts": [
+        {
+          "event_id": 180,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 181,
+          "identity": "worker-2",
+          "started_event_id": 180
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:6",
+      "scheduled_event_id": 185,
+      "starts": [
+        {
+          "event_id": 186,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 187,
+          "identity": "worker-2",
+          "started_event_id": 186
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "dev:rules:7",
+      "scheduled_event_id": 191,
+      "starts": [
+        {
+          "event_id": 192,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 193,
+          "identity": "worker-2",
+          "started_event_id": 192
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:0",
+      "scheduled_event_id": 197,
+      "starts": [
+        {
+          "event_id": 198,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 199,
+          "identity": "worker-2",
+          "started_event_id": 198
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:1",
+      "scheduled_event_id": 203,
+      "starts": [
+        {
+          "event_id": 204,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 205,
+          "identity": "worker-2",
+          "started_event_id": 204
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:2",
+      "scheduled_event_id": 209,
+      "starts": [
+        {
+          "event_id": 210,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 211,
+          "identity": "worker-2",
+          "started_event_id": 210
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:3",
+      "scheduled_event_id": 215,
+      "starts": [
+        {
+          "event_id": 216,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 217,
+          "identity": "worker-2",
+          "started_event_id": 216
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:4",
+      "scheduled_event_id": 221,
+      "starts": [
+        {
+          "event_id": 222,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 223,
+          "identity": "worker-2",
+          "started_event_id": 222
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:5",
+      "scheduled_event_id": 227,
+      "starts": [
+        {
+          "event_id": 228,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 229,
+          "identity": "worker-2",
+          "started_event_id": 228
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:6",
+      "scheduled_event_id": 233,
+      "starts": [
+        {
+          "event_id": 234,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 235,
+          "identity": "worker-2",
+          "started_event_id": 234
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:baseline:7",
+      "scheduled_event_id": 239,
+      "starts": [
+        {
+          "event_id": 240,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 241,
+          "identity": "worker-2",
+          "started_event_id": 240
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:0",
+      "scheduled_event_id": 245,
+      "starts": [
+        {
+          "event_id": 246,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 247,
+          "identity": "worker-2",
+          "started_event_id": 246
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:1",
+      "scheduled_event_id": 251,
+      "starts": [
+        {
+          "event_id": 252,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 253,
+          "identity": "worker-2",
+          "started_event_id": 252
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:2",
+      "scheduled_event_id": 257,
+      "starts": [
+        {
+          "event_id": 258,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 259,
+          "identity": "worker-2",
+          "started_event_id": 258
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:3",
+      "scheduled_event_id": 263,
+      "starts": [
+        {
+          "event_id": 264,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 265,
+          "identity": "worker-2",
+          "started_event_id": 264
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:4",
+      "scheduled_event_id": 269,
+      "starts": [
+        {
+          "event_id": 270,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 271,
+          "identity": "worker-2",
+          "started_event_id": 270
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:5",
+      "scheduled_event_id": 275,
+      "starts": [
+        {
+          "event_id": 276,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 277,
+          "identity": "worker-2",
+          "started_event_id": 276
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:6",
+      "scheduled_event_id": 281,
+      "starts": [
+        {
+          "event_id": 282,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 283,
+          "identity": "worker-2",
+          "started_event_id": 282
+        }
+      ],
+      "last_attempt": 1
+    },
+    {
+      "activity_id": "test:few_shot:7",
+      "scheduled_event_id": 287,
+      "starts": [
+        {
+          "event_id": 288,
+          "identity": "worker-2",
+          "attempt": 1
+        }
+      ],
+      "completions": [
+        {
+          "event_id": 289,
+          "identity": "worker-2",
+          "started_event_id": 288
+        }
+      ],
+      "last_attempt": 1
+    }
+  ],
+  "retried_batches": [
+    {
+      "activity_id": "dev:baseline:5",
+      "attempt_numbers": [
+        1,
+        2
+      ]
+    }
+  ],
+  "attempt_note": "Temporal can collapse intermediate attempts. Numbers are implied by the final attempt; worker identities are listed only when observed.",
+  "errors": [],
+  "workflow_id": "crash-run",
+  "run_id": "01a29c87-0f3e-74e5-88e6-a56b8c9b1ffb",
+  "wall_time_seconds": 1639.078851453989,
+  "result": {
+    "action": "rolled_back",
+    "checkpoint": "baseline",
+    "best_candidate": "few_shot",
+    "best_score": 0.675,
+    "reason": "score gate failed",
+    "scores": [
+      {
+        "prompt": "baseline",
+        "split": "dev",
+        "correct": 53,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "card_payment_not_recognised",
+          "banking77-1088": "card_payment_not_recognised",
+          "banking77-1094": "card_payment_not_recognised",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "contactless_not_working",
+          "banking77-1106": "lost_or_stolen_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "contactless_not_working",
+          "banking77-1119": "contactless_not_working",
+          "banking77-1401": "lost_or_stolen_card",
+          "banking77-1409": "lost_or_stolen_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "contactless_not_working",
+          "banking77-1422": "contactless_not_working",
+          "banking77-1431": "lost_or_stolen_card",
+          "banking77-1432": "lost_or_stolen_card",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "contactless_not_working",
+          "banking77-15": "card_delivery_estimate",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_arrival",
+          "banking77-24": "card_delivery_estimate",
+          "banking77-282": "card_delivery_estimate",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_arrival",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_arrival",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_arrival",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "compromised_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "lost_or_stolen_card",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "contactless_not_working",
+          "banking77-568": "contactless_not_working",
+          "banking77-573": "contactless_not_working",
+          "banking77-574": "contactless_not_working",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "contactless_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "contactless_not_working"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "definitions",
+        "split": "dev",
+        "correct": 48,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "card_payment_not_recognised",
+          "banking77-1088": "compromised_card",
+          "banking77-1094": "compromised_card",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "compromised_card",
+          "banking77-1103": "compromised_card",
+          "banking77-1106": "compromised_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "compromised_card",
+          "banking77-1119": "compromised_card",
+          "banking77-1401": "compromised_card",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "contactless_not_working",
+          "banking77-1422": "card_arrival",
+          "banking77-1431": "compromised_card",
+          "banking77-1432": "compromised_card",
+          "banking77-1433": "lost_or_stolen_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "lost_or_stolen_card",
+          "banking77-15": "card_arrival",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "card_arrival",
+          "banking77-282": "card_arrival",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_arrival",
+          "banking77-381": "card_not_working",
+          "banking77-385": "compromised_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "compromised_card",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "card_arrival",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "card_not_working",
+          "banking77-568": "card_not_working",
+          "banking77-573": "card_not_working",
+          "banking77-574": "card_payment_not_recognised",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "card_not_working",
+          "banking77-587": "compromised_card",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "card_payment_not_recognised"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "few_shot",
+        "split": "dev",
+        "correct": 55,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "compromised_card",
+          "banking77-1088": "compromised_card",
+          "banking77-1094": "compromised_card",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "compromised_card",
+          "banking77-1106": "compromised_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "card_payment_not_recognised",
+          "banking77-1119": "card_payment_not_recognised",
+          "banking77-1401": "compromised_card",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "compromised_card",
+          "banking77-1422": "compromised_card",
+          "banking77-1431": "lost_or_stolen_card",
+          "banking77-1432": "contactless_not_working",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "compromised_card",
+          "banking77-15": "card_arrival",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "lost_or_stolen_card",
+          "banking77-282": "lost_or_stolen_card",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_delivery_estimate",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "contactless_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "lost_or_stolen_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "lost_or_stolen_card",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "card_not_working",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "contactless_not_working",
+          "banking77-568": "contactless_not_working",
+          "banking77-573": "contactless_not_working",
+          "banking77-574": "contactless_not_working",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "contactless_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "contactless_not_working"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "rules",
+        "split": "dev",
+        "correct": 51,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_delivery_estimate",
+          "banking77-1084": "card_not_working",
+          "banking77-1088": "card_payment_not_recognised",
+          "banking77-1094": "card_payment_not_recognised",
+          "banking77-1096": "card_not_working",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "card_payment_not_recognised",
+          "banking77-1106": "card_payment_not_recognised",
+          "banking77-1111": "card_payment_not_recognised",
+          "banking77-1116": "card_payment_not_recognised",
+          "banking77-1119": "card_payment_not_recognised",
+          "banking77-1401": "card_payment_not_recognised",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "card_payment_not_recognised",
+          "banking77-1417": "card_not_working",
+          "banking77-1422": "activate_my_card",
+          "banking77-1431": "compromised_card",
+          "banking77-1432": "lost_or_stolen_card",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "compromised_card",
+          "banking77-1439": "card_not_working",
+          "banking77-15": "card_delivery_estimate",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "card_arrival",
+          "banking77-282": "card_arrival",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "card_not_working",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "card_delivery_estimate",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "card_not_working",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "card_not_working",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "activate_my_card",
+          "banking77-565": "card_not_working",
+          "banking77-567": "card_not_working",
+          "banking77-568": "card_not_working",
+          "banking77-573": "card_not_working",
+          "banking77-574": "card_not_working",
+          "banking77-575": "card_payment_not_recognised",
+          "banking77-576": "card_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "card_payment_not_recognised"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "baseline",
+        "split": "test",
+        "correct": 52,
+        "total": 80,
+        "predictions": {
+          "banking77-10": "card_delivery_estimate",
+          "banking77-1081": "contactless_not_working",
+          "banking77-1082": "lost_or_stolen_card",
+          "banking77-1083": "card_payment_not_recognised",
+          "banking77-1091": "compromised_card",
+          "banking77-1095": "contactless_not_working",
+          "banking77-1113": "lost_or_stolen_card",
+          "banking77-1114": "compromised_card",
+          "banking77-1115": "card_payment_not_recognised",
+          "banking77-1117": "lost_or_stolen_card",
+          "banking77-1118": "lost_or_stolen_card",
+          "banking77-1403": "lost_or_stolen_card",
+          "banking77-1410": "lost_or_stolen_card",
+          "banking77-1414": "lost_or_stolen_card",
+          "banking77-1421": "lost_or_stolen_card",
+          "banking77-1427": "lost_or_stolen_card",
+          "banking77-1428": "lost_or_stolen_card",
+          "banking77-1430": "lost_or_stolen_card",
+          "banking77-1436": "lost_or_stolen_card",
+          "banking77-1437": "lost_or_stolen_card",
+          "banking77-1440": "lost_or_stolen_card",
+          "banking77-19": "card_delivery_estimate",
+          "banking77-2": "card_arrival",
+          "banking77-281": "card_arrival",
+          "banking77-284": "card_delivery_estimate",
+          "banking77-2842": "activate_my_card",
+          "banking77-2847": "activate_my_card",
+          "banking77-2850": "activate_my_card",
+          "banking77-2857": "activate_my_card",
+          "banking77-2862": "activate_my_card",
+          "banking77-2863": "activate_my_card",
+          "banking77-2873": "activate_my_card",
+          "banking77-2876": "activate_my_card",
+          "banking77-2878": "activate_my_card",
+          "banking77-2879": "activate_my_card",
+          "banking77-289": "card_delivery_estimate",
+          "banking77-29": "card_delivery_estimate",
+          "banking77-292": "card_arrival",
+          "banking77-294": "card_delivery_estimate",
+          "banking77-3": "card_arrival",
+          "banking77-304": "card_delivery_estimate",
+          "banking77-305": "card_arrival",
+          "banking77-309": "card_delivery_estimate",
+          "banking77-31": "card_arrival",
+          "banking77-310": "card_delivery_estimate",
+          "banking77-319": "card_delivery_estimate",
+          "banking77-32": "card_arrival",
+          "banking77-34": "card_delivery_estimate",
+          "banking77-362": "card_not_working",
+          "banking77-363": "card_not_working",
+          "banking77-364": "card_not_working",
+          "banking77-365": "card_not_working",
+          "banking77-375": "card_not_working",
+          "banking77-380": "contactless_not_working",
+          "banking77-384": "card_not_working",
+          "banking77-387": "card_not_working",
+          "banking77-390": "lost_or_stolen_card",
+          "banking77-392": "card_not_working",
+          "banking77-40": "card_arrival",
+          "banking77-441": "lost_or_stolen_card",
+          "banking77-447": "lost_or_stolen_card",
+          "banking77-449": "lost_or_stolen_card",
+          "banking77-452": "lost_or_stolen_card",
+          "banking77-459": "lost_or_stolen_card",
+          "banking77-465": "lost_or_stolen_card",
+          "banking77-469": "lost_or_stolen_card",
+          "banking77-472": "lost_or_stolen_card",
+          "banking77-475": "lost_or_stolen_card",
+          "banking77-476": "lost_or_stolen_card",
+          "banking77-562": "contactless_not_working",
+          "banking77-566": "contactless_not_working",
+          "banking77-569": "contactless_not_working",
+          "banking77-572": "contactless_not_working",
+          "banking77-580": "contactless_not_working",
+          "banking77-586": "contactless_not_working",
+          "banking77-588": "contactless_not_working",
+          "banking77-595": "contactless_not_working",
+          "banking77-597": "contactless_not_working",
+          "banking77-599": "contactless_not_working",
+          "banking77-8": "lost_or_stolen_card"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "few_shot",
+        "split": "test",
+        "correct": 54,
+        "total": 80,
+        "predictions": {
+          "banking77-10": "card_delivery_estimate",
+          "banking77-1081": "card_payment_not_recognised",
+          "banking77-1082": "card_payment_not_recognised",
+          "banking77-1083": "card_payment_not_recognised",
+          "banking77-1091": "compromised_card",
+          "banking77-1095": "compromised_card",
+          "banking77-1113": "lost_or_stolen_card",
+          "banking77-1114": "compromised_card",
+          "banking77-1115": "card_payment_not_recognised",
+          "banking77-1117": "lost_or_stolen_card",
+          "banking77-1118": "compromised_card",
+          "banking77-1403": "compromised_card",
+          "banking77-1410": "compromised_card",
+          "banking77-1414": "compromised_card",
+          "banking77-1421": "lost_or_stolen_card",
+          "banking77-1427": "lost_or_stolen_card",
+          "banking77-1428": "compromised_card",
+          "banking77-1430": "lost_or_stolen_card",
+          "banking77-1436": "compromised_card",
+          "banking77-1437": "lost_or_stolen_card",
+          "banking77-1440": "compromised_card",
+          "banking77-19": "card_delivery_estimate",
+          "banking77-2": "card_arrival",
+          "banking77-281": "card_delivery_estimate",
+          "banking77-284": "card_delivery_estimate",
+          "banking77-2842": "activate_my_card",
+          "banking77-2847": "activate_my_card",
+          "banking77-2850": "activate_my_card",
+          "banking77-2857": "activate_my_card",
+          "banking77-2862": "activate_my_card",
+          "banking77-2863": "activate_my_card",
+          "banking77-2873": "contactless_not_working",
+          "banking77-2876": "activate_my_card",
+          "banking77-2878": "activate_my_card",
+          "banking77-2879": "activate_my_card",
+          "banking77-289": "card_delivery_estimate",
+          "banking77-29": "lost_or_stolen_card",
+          "banking77-292": "card_delivery_estimate",
+          "banking77-294": "card_delivery_estimate",
+          "banking77-3": "card_arrival",
+          "banking77-304": "card_delivery_estimate",
+          "banking77-305": "card_delivery_estimate",
+          "banking77-309": "card_delivery_estimate",
+          "banking77-31": "card_arrival",
+          "banking77-310": "card_delivery_estimate",
+          "banking77-319": "card_delivery_estimate",
+          "banking77-32": "card_arrival",
+          "banking77-34": "card_delivery_estimate",
+          "banking77-362": "card_not_working",
+          "banking77-363": "contactless_not_working",
+          "banking77-364": "contactless_not_working",
+          "banking77-365": "lost_or_stolen_card",
+          "banking77-375": "lost_or_stolen_card",
+          "banking77-380": "contactless_not_working",
+          "banking77-384": "card_not_working",
+          "banking77-387": "card_not_working",
+          "banking77-390": "lost_or_stolen_card",
+          "banking77-392": "card_not_working",
+          "banking77-40": "card_delivery_estimate",
+          "banking77-441": "lost_or_stolen_card",
+          "banking77-447": "lost_or_stolen_card",
+          "banking77-449": "lost_or_stolen_card",
+          "banking77-452": "lost_or_stolen_card",
+          "banking77-459": "lost_or_stolen_card",
+          "banking77-465": "lost_or_stolen_card",
+          "banking77-469": "lost_or_stolen_card",
+          "banking77-472": "lost_or_stolen_card",
+          "banking77-475": "lost_or_stolen_card",
+          "banking77-476": "lost_or_stolen_card",
+          "banking77-562": "card_not_working",
+          "banking77-566": "card_not_working",
+          "banking77-569": "contactless_not_working",
+          "banking77-572": "card_not_working",
+          "banking77-580": "contactless_not_working",
+          "banking77-586": "contactless_not_working",
+          "banking77-588": "contactless_not_working",
+          "banking77-595": "contactless_not_working",
+          "banking77-597": "contactless_not_working",
+          "banking77-599": "contactless_not_working",
+          "banking77-8": "lost_or_stolen_card"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      }
+    ]
+  },
+  "uninterrupted_workflow_id": "uninterrupted-run",
+  "uninterrupted_run_id": "01a29ca0-122d-7445-bbf8-299243abab92",
+  "uninterrupted_result": {
+    "action": "rolled_back",
+    "checkpoint": "baseline",
+    "best_candidate": "few_shot",
+    "best_score": 0.675,
+    "reason": "score gate failed",
+    "scores": [
+      {
+        "prompt": "baseline",
+        "split": "dev",
+        "correct": 53,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "card_payment_not_recognised",
+          "banking77-1088": "card_payment_not_recognised",
+          "banking77-1094": "card_payment_not_recognised",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "contactless_not_working",
+          "banking77-1106": "lost_or_stolen_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "contactless_not_working",
+          "banking77-1119": "contactless_not_working",
+          "banking77-1401": "lost_or_stolen_card",
+          "banking77-1409": "lost_or_stolen_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "contactless_not_working",
+          "banking77-1422": "contactless_not_working",
+          "banking77-1431": "lost_or_stolen_card",
+          "banking77-1432": "lost_or_stolen_card",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "contactless_not_working",
+          "banking77-15": "card_delivery_estimate",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_arrival",
+          "banking77-24": "card_delivery_estimate",
+          "banking77-282": "card_delivery_estimate",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_arrival",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_arrival",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_arrival",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "compromised_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "lost_or_stolen_card",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "contactless_not_working",
+          "banking77-568": "contactless_not_working",
+          "banking77-573": "contactless_not_working",
+          "banking77-574": "contactless_not_working",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "contactless_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "contactless_not_working"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "definitions",
+        "split": "dev",
+        "correct": 48,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "card_payment_not_recognised",
+          "banking77-1088": "compromised_card",
+          "banking77-1094": "compromised_card",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "compromised_card",
+          "banking77-1103": "compromised_card",
+          "banking77-1106": "compromised_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "compromised_card",
+          "banking77-1119": "compromised_card",
+          "banking77-1401": "compromised_card",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "contactless_not_working",
+          "banking77-1422": "card_arrival",
+          "banking77-1431": "compromised_card",
+          "banking77-1432": "compromised_card",
+          "banking77-1433": "lost_or_stolen_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "lost_or_stolen_card",
+          "banking77-15": "card_arrival",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "card_arrival",
+          "banking77-282": "card_arrival",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_arrival",
+          "banking77-381": "card_not_working",
+          "banking77-385": "compromised_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "compromised_card",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "card_arrival",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "card_not_working",
+          "banking77-568": "card_not_working",
+          "banking77-573": "card_not_working",
+          "banking77-574": "card_payment_not_recognised",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "card_not_working",
+          "banking77-587": "compromised_card",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "card_payment_not_recognised"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "few_shot",
+        "split": "dev",
+        "correct": 55,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_arrival",
+          "banking77-1084": "compromised_card",
+          "banking77-1088": "compromised_card",
+          "banking77-1094": "compromised_card",
+          "banking77-1096": "compromised_card",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "compromised_card",
+          "banking77-1106": "compromised_card",
+          "banking77-1111": "compromised_card",
+          "banking77-1116": "card_payment_not_recognised",
+          "banking77-1119": "card_payment_not_recognised",
+          "banking77-1401": "compromised_card",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "lost_or_stolen_card",
+          "banking77-1417": "compromised_card",
+          "banking77-1422": "compromised_card",
+          "banking77-1431": "lost_or_stolen_card",
+          "banking77-1432": "contactless_not_working",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "lost_or_stolen_card",
+          "banking77-1439": "compromised_card",
+          "banking77-15": "card_arrival",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "lost_or_stolen_card",
+          "banking77-282": "lost_or_stolen_card",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "activate_my_card",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "activate_my_card",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_delivery_estimate",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "contactless_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "lost_or_stolen_card",
+          "banking77-389": "card_not_working",
+          "banking77-391": "lost_or_stolen_card",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "card_not_working",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "card_arrival",
+          "banking77-565": "contactless_not_working",
+          "banking77-567": "contactless_not_working",
+          "banking77-568": "contactless_not_working",
+          "banking77-573": "contactless_not_working",
+          "banking77-574": "contactless_not_working",
+          "banking77-575": "contactless_not_working",
+          "banking77-576": "contactless_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "contactless_not_working"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "rules",
+        "split": "dev",
+        "correct": 51,
+        "total": 80,
+        "predictions": {
+          "banking77-1": "card_delivery_estimate",
+          "banking77-1084": "card_not_working",
+          "banking77-1088": "card_payment_not_recognised",
+          "banking77-1094": "card_payment_not_recognised",
+          "banking77-1096": "card_not_working",
+          "banking77-1098": "card_payment_not_recognised",
+          "banking77-1103": "card_payment_not_recognised",
+          "banking77-1106": "card_payment_not_recognised",
+          "banking77-1111": "card_payment_not_recognised",
+          "banking77-1116": "card_payment_not_recognised",
+          "banking77-1119": "card_payment_not_recognised",
+          "banking77-1401": "card_payment_not_recognised",
+          "banking77-1409": "compromised_card",
+          "banking77-1416": "card_payment_not_recognised",
+          "banking77-1417": "card_not_working",
+          "banking77-1422": "activate_my_card",
+          "banking77-1431": "compromised_card",
+          "banking77-1432": "lost_or_stolen_card",
+          "banking77-1433": "compromised_card",
+          "banking77-1435": "compromised_card",
+          "banking77-1439": "card_not_working",
+          "banking77-15": "card_delivery_estimate",
+          "banking77-17": "card_delivery_estimate",
+          "banking77-23": "card_delivery_estimate",
+          "banking77-24": "card_arrival",
+          "banking77-282": "card_arrival",
+          "banking77-2845": "activate_my_card",
+          "banking77-285": "card_delivery_estimate",
+          "banking77-2853": "lost_or_stolen_card",
+          "banking77-2855": "activate_my_card",
+          "banking77-2856": "card_not_working",
+          "banking77-2860": "activate_my_card",
+          "banking77-2864": "activate_my_card",
+          "banking77-2866": "card_delivery_estimate",
+          "banking77-2867": "activate_my_card",
+          "banking77-2874": "activate_my_card",
+          "banking77-2875": "activate_my_card",
+          "banking77-291": "card_delivery_estimate",
+          "banking77-296": "card_delivery_estimate",
+          "banking77-297": "card_delivery_estimate",
+          "banking77-298": "card_delivery_estimate",
+          "banking77-299": "card_delivery_estimate",
+          "banking77-30": "card_arrival",
+          "banking77-302": "card_delivery_estimate",
+          "banking77-306": "card_delivery_estimate",
+          "banking77-316": "card_delivery_estimate",
+          "banking77-33": "card_delivery_estimate",
+          "banking77-366": "card_not_working",
+          "banking77-371": "card_not_working",
+          "banking77-38": "card_delivery_estimate",
+          "banking77-381": "card_not_working",
+          "banking77-385": "card_not_working",
+          "banking77-389": "card_not_working",
+          "banking77-391": "card_not_working",
+          "banking77-393": "card_not_working",
+          "banking77-394": "card_not_working",
+          "banking77-396": "card_not_working",
+          "banking77-400": "card_not_working",
+          "banking77-442": "lost_or_stolen_card",
+          "banking77-443": "lost_or_stolen_card",
+          "banking77-444": "lost_or_stolen_card",
+          "banking77-451": "lost_or_stolen_card",
+          "banking77-461": "lost_or_stolen_card",
+          "banking77-470": "lost_or_stolen_card",
+          "banking77-471": "lost_or_stolen_card",
+          "banking77-473": "lost_or_stolen_card",
+          "banking77-477": "lost_or_stolen_card",
+          "banking77-478": "lost_or_stolen_card",
+          "banking77-5": "card_arrival",
+          "banking77-563": "activate_my_card",
+          "banking77-565": "card_not_working",
+          "banking77-567": "card_not_working",
+          "banking77-568": "card_not_working",
+          "banking77-573": "card_not_working",
+          "banking77-574": "card_not_working",
+          "banking77-575": "card_payment_not_recognised",
+          "banking77-576": "card_not_working",
+          "banking77-587": "card_payment_not_recognised",
+          "banking77-6": "card_delivery_estimate",
+          "banking77-600": "card_payment_not_recognised"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "baseline",
+        "split": "test",
+        "correct": 52,
+        "total": 80,
+        "predictions": {
+          "banking77-10": "card_delivery_estimate",
+          "banking77-1081": "contactless_not_working",
+          "banking77-1082": "lost_or_stolen_card",
+          "banking77-1083": "card_payment_not_recognised",
+          "banking77-1091": "compromised_card",
+          "banking77-1095": "contactless_not_working",
+          "banking77-1113": "lost_or_stolen_card",
+          "banking77-1114": "compromised_card",
+          "banking77-1115": "card_payment_not_recognised",
+          "banking77-1117": "lost_or_stolen_card",
+          "banking77-1118": "lost_or_stolen_card",
+          "banking77-1403": "lost_or_stolen_card",
+          "banking77-1410": "lost_or_stolen_card",
+          "banking77-1414": "lost_or_stolen_card",
+          "banking77-1421": "lost_or_stolen_card",
+          "banking77-1427": "lost_or_stolen_card",
+          "banking77-1428": "lost_or_stolen_card",
+          "banking77-1430": "lost_or_stolen_card",
+          "banking77-1436": "lost_or_stolen_card",
+          "banking77-1437": "lost_or_stolen_card",
+          "banking77-1440": "lost_or_stolen_card",
+          "banking77-19": "card_delivery_estimate",
+          "banking77-2": "card_arrival",
+          "banking77-281": "card_arrival",
+          "banking77-284": "card_delivery_estimate",
+          "banking77-2842": "activate_my_card",
+          "banking77-2847": "activate_my_card",
+          "banking77-2850": "activate_my_card",
+          "banking77-2857": "activate_my_card",
+          "banking77-2862": "activate_my_card",
+          "banking77-2863": "activate_my_card",
+          "banking77-2873": "activate_my_card",
+          "banking77-2876": "activate_my_card",
+          "banking77-2878": "activate_my_card",
+          "banking77-2879": "activate_my_card",
+          "banking77-289": "card_delivery_estimate",
+          "banking77-29": "card_delivery_estimate",
+          "banking77-292": "card_arrival",
+          "banking77-294": "card_delivery_estimate",
+          "banking77-3": "card_arrival",
+          "banking77-304": "card_delivery_estimate",
+          "banking77-305": "card_arrival",
+          "banking77-309": "card_delivery_estimate",
+          "banking77-31": "card_arrival",
+          "banking77-310": "card_delivery_estimate",
+          "banking77-319": "card_delivery_estimate",
+          "banking77-32": "card_arrival",
+          "banking77-34": "card_delivery_estimate",
+          "banking77-362": "card_not_working",
+          "banking77-363": "card_not_working",
+          "banking77-364": "card_not_working",
+          "banking77-365": "card_not_working",
+          "banking77-375": "card_not_working",
+          "banking77-380": "contactless_not_working",
+          "banking77-384": "card_not_working",
+          "banking77-387": "card_not_working",
+          "banking77-390": "lost_or_stolen_card",
+          "banking77-392": "card_not_working",
+          "banking77-40": "card_arrival",
+          "banking77-441": "lost_or_stolen_card",
+          "banking77-447": "lost_or_stolen_card",
+          "banking77-449": "lost_or_stolen_card",
+          "banking77-452": "lost_or_stolen_card",
+          "banking77-459": "lost_or_stolen_card",
+          "banking77-465": "lost_or_stolen_card",
+          "banking77-469": "lost_or_stolen_card",
+          "banking77-472": "lost_or_stolen_card",
+          "banking77-475": "lost_or_stolen_card",
+          "banking77-476": "lost_or_stolen_card",
+          "banking77-562": "contactless_not_working",
+          "banking77-566": "contactless_not_working",
+          "banking77-569": "contactless_not_working",
+          "banking77-572": "contactless_not_working",
+          "banking77-580": "contactless_not_working",
+          "banking77-586": "contactless_not_working",
+          "banking77-588": "contactless_not_working",
+          "banking77-595": "contactless_not_working",
+          "banking77-597": "contactless_not_working",
+          "banking77-599": "contactless_not_working",
+          "banking77-8": "lost_or_stolen_card"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      },
+      {
+        "prompt": "few_shot",
+        "split": "test",
+        "correct": 54,
+        "total": 80,
+        "predictions": {
+          "banking77-10": "card_delivery_estimate",
+          "banking77-1081": "card_payment_not_recognised",
+          "banking77-1082": "card_payment_not_recognised",
+          "banking77-1083": "card_payment_not_recognised",
+          "banking77-1091": "compromised_card",
+          "banking77-1095": "compromised_card",
+          "banking77-1113": "lost_or_stolen_card",
+          "banking77-1114": "compromised_card",
+          "banking77-1115": "card_payment_not_recognised",
+          "banking77-1117": "lost_or_stolen_card",
+          "banking77-1118": "compromised_card",
+          "banking77-1403": "compromised_card",
+          "banking77-1410": "compromised_card",
+          "banking77-1414": "compromised_card",
+          "banking77-1421": "lost_or_stolen_card",
+          "banking77-1427": "lost_or_stolen_card",
+          "banking77-1428": "compromised_card",
+          "banking77-1430": "lost_or_stolen_card",
+          "banking77-1436": "compromised_card",
+          "banking77-1437": "lost_or_stolen_card",
+          "banking77-1440": "compromised_card",
+          "banking77-19": "card_delivery_estimate",
+          "banking77-2": "card_arrival",
+          "banking77-281": "card_delivery_estimate",
+          "banking77-284": "card_delivery_estimate",
+          "banking77-2842": "activate_my_card",
+          "banking77-2847": "activate_my_card",
+          "banking77-2850": "activate_my_card",
+          "banking77-2857": "activate_my_card",
+          "banking77-2862": "activate_my_card",
+          "banking77-2863": "activate_my_card",
+          "banking77-2873": "contactless_not_working",
+          "banking77-2876": "activate_my_card",
+          "banking77-2878": "activate_my_card",
+          "banking77-2879": "activate_my_card",
+          "banking77-289": "card_delivery_estimate",
+          "banking77-29": "lost_or_stolen_card",
+          "banking77-292": "card_delivery_estimate",
+          "banking77-294": "card_delivery_estimate",
+          "banking77-3": "card_arrival",
+          "banking77-304": "card_delivery_estimate",
+          "banking77-305": "card_delivery_estimate",
+          "banking77-309": "card_delivery_estimate",
+          "banking77-31": "card_arrival",
+          "banking77-310": "card_delivery_estimate",
+          "banking77-319": "card_delivery_estimate",
+          "banking77-32": "card_arrival",
+          "banking77-34": "card_delivery_estimate",
+          "banking77-362": "card_not_working",
+          "banking77-363": "contactless_not_working",
+          "banking77-364": "contactless_not_working",
+          "banking77-365": "lost_or_stolen_card",
+          "banking77-375": "lost_or_stolen_card",
+          "banking77-380": "contactless_not_working",
+          "banking77-384": "card_not_working",
+          "banking77-387": "card_not_working",
+          "banking77-390": "lost_or_stolen_card",
+          "banking77-392": "card_not_working",
+          "banking77-40": "card_delivery_estimate",
+          "banking77-441": "lost_or_stolen_card",
+          "banking77-447": "lost_or_stolen_card",
+          "banking77-449": "lost_or_stolen_card",
+          "banking77-452": "lost_or_stolen_card",
+          "banking77-459": "lost_or_stolen_card",
+          "banking77-465": "lost_or_stolen_card",
+          "banking77-469": "lost_or_stolen_card",
+          "banking77-472": "lost_or_stolen_card",
+          "banking77-475": "lost_or_stolen_card",
+          "banking77-476": "lost_or_stolen_card",
+          "banking77-562": "card_not_working",
+          "banking77-566": "card_not_working",
+          "banking77-569": "contactless_not_working",
+          "banking77-572": "card_not_working",
+          "banking77-580": "contactless_not_working",
+          "banking77-586": "contactless_not_working",
+          "banking77-588": "contactless_not_working",
+          "banking77-595": "contactless_not_working",
+          "banking77-597": "contactless_not_working",
+          "banking77-599": "contactless_not_working",
+          "banking77-8": "lost_or_stolen_card"
+        },
+        "model": "qwen2.5-1.5b-instruct"
+      }
+    ]
+  },
+  "uninterrupted_wall_time_seconds": 1604.9826279359986,
+  "predictions_identical": true
+}
