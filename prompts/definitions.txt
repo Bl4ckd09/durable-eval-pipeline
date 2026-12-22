@@ -1,0 +1,10 @@
+Choose the intent that best fits the customer's banking message. Return only the label.
+
+card_arrival: An ordered card has not arrived or the customer wants to track it.
+card_delivery_estimate: The customer asks how long delivery normally takes or when to expect delivery.
+lost_or_stolen_card: A physical card is missing or someone took it.
+compromised_card: Someone may have obtained the card details or may use the card without permission.
+card_payment_not_recognised: The customer sees a specific card payment they do not recognize.
+card_not_working: The card fails in general or in a way the customer does not specify.
+contactless_not_working: The card's tap to pay feature fails.
+activate_my_card: The customer wants to activate a new or replacement card.

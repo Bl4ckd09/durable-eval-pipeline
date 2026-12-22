@@ -1,0 +1,80 @@
+{"id": "banking77-281", "text": "I need my card now!", "label": "card_delivery_estimate"}
+{"id": "banking77-2879", "text": "I got my new card. How do I activate it?", "label": "activate_my_card"}
+{"id": "banking77-1436", "text": "What do I do if I think someone managed to get my card information?", "label": "compromised_card"}
+{"id": "banking77-1428", "text": "How do I freeze my card? I think someone is using it to make a bunch of online transactions.", "label": "compromised_card"}
+{"id": "banking77-452", "text": "How do I report my card stolen?", "label": "lost_or_stolen_card"}
+{"id": "banking77-2873", "text": "How do I use my new card?", "label": "activate_my_card"}
+{"id": "banking77-305", "text": "When will the card arrive?", "label": "card_delivery_estimate"}
+{"id": "banking77-387", "text": "My card stopped working when I use it", "label": "card_not_working"}
+{"id": "banking77-569", "text": "My contactless payments have not been completed successfully.", "label": "contactless_not_working"}
+{"id": "banking77-319", "text": "Can I make sure my card is delivered on a specific day?", "label": "card_delivery_estimate"}
+{"id": "banking77-365", "text": "My card broke.", "label": "card_not_working"}
+{"id": "banking77-29", "text": "I ordered a card a week ago, and it's still not here. What do I do?", "label": "card_arrival"}
+{"id": "banking77-19", "text": "Where is my new card? I have been waiting a week!", "label": "card_arrival"}
+{"id": "banking77-1095", "text": "I have a payment I didn't do", "label": "card_payment_not_recognised"}
+{"id": "banking77-2", "text": "I still have not received my new card, I ordered over a week ago.", "label": "card_arrival"}
+{"id": "banking77-304", "text": "Whats the delivery time to the United States?", "label": "card_delivery_estimate"}
+{"id": "banking77-1114", "text": "There's a recent charge on my card that I know I didn't make because I've never seen the name before. Can we investigate this?", "label": "card_payment_not_recognised"}
+{"id": "banking77-1430", "text": "Someone else used my card!", "label": "compromised_card"}
+{"id": "banking77-599", "text": "How can I find out where my contactless works?", "label": "contactless_not_working"}
+{"id": "banking77-566", "text": "I tried to pay contactless at the bus today and it didn't work. Any ideas why?", "label": "contactless_not_working"}
+{"id": "banking77-2878", "text": "I just got this card & I don't know how to activate it.", "label": "activate_my_card"}
+{"id": "banking77-1421", "text": "It seems someone used my card! There are a few transactions from a small town in the middle of nowhere that I definitely have not made! Please prevent them from using it immediately!", "label": "compromised_card"}
+{"id": "banking77-580", "text": "Can you help my fix my contactless?", "label": "contactless_not_working"}
+{"id": "banking77-1082", "text": "There is a charge on my card that I did not make", "label": "card_payment_not_recognised"}
+{"id": "banking77-1083", "text": "I saw a payment i did not do", "label": "card_payment_not_recognised"}
+{"id": "banking77-2857", "text": "how to activate card?", "label": "activate_my_card"}
+{"id": "banking77-447", "text": "Oh no!  I lost my card!  Help!", "label": "lost_or_stolen_card"}
+{"id": "banking77-364", "text": "How do I know why my card isn't working?", "label": "card_not_working"}
+{"id": "banking77-310", "text": "How long until my card is delivered?", "label": "card_delivery_estimate"}
+{"id": "banking77-309", "text": "Can I get my card expedited?", "label": "card_delivery_estimate"}
+{"id": "banking77-441", "text": "My entire gym bag, including my wallet, was stolen out of my locker today. Everything in my wallet is gone - how do I block the card to make it can't be used?", "label": "lost_or_stolen_card"}
+{"id": "banking77-363", "text": "My card appears to be broken how can I fix it?", "label": "card_not_working"}
+{"id": "banking77-2842", "text": "I need to activate my card can you do that now?", "label": "activate_my_card"}
+{"id": "banking77-1113", "text": "Somebody used my card to make a purchase", "label": "card_payment_not_recognised"}
+{"id": "banking77-375", "text": "I think my card is broken", "label": "card_not_working"}
+{"id": "banking77-595", "text": "How can I fix a problem where contactless isn't working?", "label": "contactless_not_working"}
+{"id": "banking77-1427", "text": "I'm not certain, but someone may be using my card.", "label": "compromised_card"}
+{"id": "banking77-2876", "text": "I would like to activate my card to use now, can you help me?", "label": "activate_my_card"}
+{"id": "banking77-284", "text": "How long will it take to get to me?", "label": "card_delivery_estimate"}
+{"id": "banking77-1414", "text": "I think my identity has been stolen, can you check on unauthorized charges?", "label": "compromised_card"}
+{"id": "banking77-1117", "text": "I think there has been a purchase made that wasn't by me.", "label": "card_payment_not_recognised"}
+{"id": "banking77-8", "text": "i have not received my card", "label": "card_arrival"}
+{"id": "banking77-34", "text": "I'm still waiting on my card to be delivered.", "label": "card_arrival"}
+{"id": "banking77-449", "text": "Help! Someone stole my card!", "label": "lost_or_stolen_card"}
+{"id": "banking77-3", "text": "I ordered a card but it has not arrived. Help please!", "label": "card_arrival"}
+{"id": "banking77-562", "text": "My contanctless has stopped working", "label": "contactless_not_working"}
+{"id": "banking77-1410", "text": "Someone else may be using my card.  There are transactions I don't recognize.", "label": "compromised_card"}
+{"id": "banking77-294", "text": "What is the difference between standard and express delivery?", "label": "card_delivery_estimate"}
+{"id": "banking77-476", "text": "Somebody has stolen my card, I need help please.", "label": "lost_or_stolen_card"}
+{"id": "banking77-572", "text": "I couldn't use my contactless this morning, it wasn't accepted.", "label": "contactless_not_working"}
+{"id": "banking77-292", "text": "How long will it take to arrive?", "label": "card_delivery_estimate"}
+{"id": "banking77-465", "text": "What should I do if my card is missing?", "label": "lost_or_stolen_card"}
+{"id": "banking77-392", "text": "My card isn't working", "label": "card_not_working"}
+{"id": "banking77-2850", "text": "How do I activate a card I received?", "label": "activate_my_card"}
+{"id": "banking77-2862", "text": "Assist me please with card activation.", "label": "activate_my_card"}
+{"id": "banking77-1403", "text": "Someone I don't know has used my card without permission.", "label": "compromised_card"}
+{"id": "banking77-390", "text": "I cannot use my card.", "label": "card_not_working"}
+{"id": "banking77-2847", "text": "What's the right way to activate my card?", "label": "activate_my_card"}
+{"id": "banking77-1091", "text": "There are some payments with my card that I don't know where they are coming from. Just checked today and it's been since a couple days as well! What to I do? Can I revert this retrospectively? My card needs to be frozen immediately as well!", "label": "card_payment_not_recognised"}
+{"id": "banking77-475", "text": "How do I report a stolen card?", "label": "lost_or_stolen_card"}
+{"id": "banking77-384", "text": "My card stopped working", "label": "card_not_working"}
+{"id": "banking77-1440", "text": "Someone else is using my card, freeze it.", "label": "compromised_card"}
+{"id": "banking77-1437", "text": "I think someone copied the numbers on my card and is using them.", "label": "compromised_card"}
+{"id": "banking77-380", "text": "How can I resolve a problem where my card won't go through at all?", "label": "card_not_working"}
+{"id": "banking77-362", "text": "I can't get my card to work.", "label": "card_not_working"}
+{"id": "banking77-1115", "text": "Some of my card payments look different than where I purchased products from. Why is that?", "label": "card_payment_not_recognised"}
+{"id": "banking77-472", "text": "My card is lost! What do I do now?", "label": "lost_or_stolen_card"}
+{"id": "banking77-586", "text": "How do I make contactless work", "label": "contactless_not_working"}
+{"id": "banking77-597", "text": "How do I enable contactless pay?", "label": "contactless_not_working"}
+{"id": "banking77-1118", "text": "There is a fraudulent charge on my statement.", "label": "card_payment_not_recognised"}
+{"id": "banking77-459", "text": "What should I do if I lost my card?", "label": "lost_or_stolen_card"}
+{"id": "banking77-32", "text": "I was expecting my new card and am wondering why I haven't received it yet?", "label": "card_arrival"}
+{"id": "banking77-10", "text": "Is it normal to have to wait over a week for my new card?", "label": "card_arrival"}
+{"id": "banking77-1081", "text": "I have a strange payment in my statement", "label": "card_payment_not_recognised"}
+{"id": "banking77-469", "text": "My card got lost.", "label": "lost_or_stolen_card"}
+{"id": "banking77-2863", "text": "I need help with activating my card", "label": "activate_my_card"}
+{"id": "banking77-588", "text": "The contactless I have won't work.", "label": "contactless_not_working"}
+{"id": "banking77-31", "text": "My card hasn't arrived yet.", "label": "card_arrival"}
+{"id": "banking77-289", "text": "When can I expect my card to be delivered to the US?", "label": "card_delivery_estimate"}
+{"id": "banking77-40", "text": "Where is the tracking number for the card you sent me?", "label": "card_arrival"}

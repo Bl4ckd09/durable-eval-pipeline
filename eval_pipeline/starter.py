@@ -8,33 +8,26 @@ import os
 import uuid
 from dataclasses import asdict
 
-from .client import connect_client, connection_label
-from .shared import PipelineInput, TASK_QUEUE
+from temporalio.service import RPCError
+
+from .client import connect_client
+from .dataset import ROOT, load_dataset
+from .shared import TASK_QUEUE, PipelineInput
 from .workflows import EvalPromotionWorkflow
 
 
-def _float_env(name: str, default: float) -> float:
-    return float(os.getenv(name, str(default)))
-
-
-def _int_env(name: str, default: int) -> int:
-    return int(os.getenv(name, str(default)))
-
-
 def _input_from_env() -> PipelineInput:
-    raw_candidates = os.getenv(
-        "CANDIDATES",
-        "concise-system-prompt|reasoning-first-prompt|tool-aware-prompt|safe-fallback-prompt",
-    )
-    candidates = [item.strip() for item in raw_candidates.split("|") if item.strip()]
+    dataset_hash, dataset = load_dataset()
     return PipelineInput(
-        candidates=candidates,
-        promotion_threshold=_float_env("PROMOTION_THRESHOLD", 0.65),
-        flakiness_rate=_float_env("FLAKINESS_RATE", 0.35),
-        previous_best=os.getenv("PREVIOUS_BEST", "stable-v1"),
-        approval_timeout_seconds=_int_env("APPROVAL_TIMEOUT_SECONDS", 300),
-        activity_delay_seconds=_float_env("ACTIVITY_DELAY_SECONDS", 3.0),
-        max_activity_attempts=_int_env("MAX_ACTIVITY_ATTEMPTS", 6),
+        prompts={
+            path.stem: path.read_text(encoding="utf-8")
+            for path in sorted((ROOT / "prompts").glob("*.txt"))
+        },
+        dataset_hash=dataset_hash,
+        example_ids={split: list(examples) for split, examples in dataset.items()},
+        min_gain=float(os.getenv("MIN_GAIN", "0.05")),
+        approval_timeout_seconds=int(os.getenv("APPROVAL_TIMEOUT_SECONDS", "300")),
+        model=os.getenv("MODEL_NAME", "local"),
     )
 
 
@@ -50,7 +43,7 @@ async def main() -> None:
     )
     print(f"WORKFLOW_ID={workflow_id}", flush=True)
     print(
-        f"Started on {connection_label()} with {len(pipeline_input.candidates)} candidates",
+        f"Started on local Temporal with {len(pipeline_input.prompts)} prompts",
         flush=True,
     )
     print(
@@ -69,7 +62,7 @@ async def main() -> None:
             break
         try:
             state = await handle.query(EvalPromotionWorkflow.current_state)
-        except Exception as exc:
+        except RPCError as exc:
             message = f"State query pending: {type(exc).__name__}"
             if message != previous_state:
                 print(message, flush=True)

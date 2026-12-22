@@ -1,0 +1,5 @@
+First decide what the customer wants help with. Use the most specific matching rule and return only its label.
+
+For delivery, distinguish an order that has not turned up (card_arrival) from a question about an expected delivery time (card_delivery_estimate).
+For security, distinguish a missing physical card (lost_or_stolen_card), suspected exposure of card details (compromised_card), and a particular unknown card charge (card_payment_not_recognised).
+For card use, distinguish setup of a new card (activate_my_card), failure that specifically affects tap to pay (contactless_not_working), and other or unspecified card failures (card_not_working).

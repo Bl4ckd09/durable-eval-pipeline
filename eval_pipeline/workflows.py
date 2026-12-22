@@ -2,20 +2,24 @@
 
 from __future__ import annotations
 
-import asyncio
 from datetime import timedelta
+from fractions import Fraction
 
 from temporalio import workflow
 from temporalio.common import RetryPolicy
+from temporalio.exceptions import ApplicationError
 
 with workflow.unsafe.imports_passed_through():
-    from .activities import promote_checkpoint, rollback, score_candidate
+    from .activities import promote_checkpoint, rollback, score_batch
     from .shared import (
-        CandidateScore,
+        BASELINE,
+        BATCH_SIZE,
+        SPLITS,
         PipelineInput,
         PipelineResult,
         PipelineState,
         PromotionRequest,
+        PromptScore,
         RollbackRequest,
         ScoreRequest,
     )
@@ -33,45 +37,31 @@ class EvalPromotionWorkflow:
         self._validate(pipeline_input)
         self._state = PipelineState(
             phase="scoring",
-            total_candidates=len(pipeline_input.candidates),
-            promotion_threshold=pipeline_input.promotion_threshold,
+            total_candidates=len(pipeline_input.prompts),
+            min_gain=pipeline_input.min_gain,
         )
 
-        retry_policy = RetryPolicy(
-            initial_interval=timedelta(seconds=1),
-            backoff_coefficient=2.0,
-            maximum_interval=timedelta(seconds=8),
-            maximum_attempts=pipeline_input.max_activity_attempts,
+        for name in sorted(pipeline_input.prompts):
+            await self._score(pipeline_input, name, "dev")
+        best = max(
+            (
+                score
+                for score in self._state.completed_scores
+                if score.prompt != BASELINE
+            ),
+            key=lambda score: (score.correct, score.prompt),
         )
-        activity_timeout = max(30.0, pipeline_input.activity_delay_seconds * 4 + 15)
-        score_calls = [
-            workflow.execute_activity(
-                score_candidate,
-                ScoreRequest(
-                    candidate=candidate,
-                    flakiness_rate=pipeline_input.flakiness_rate,
-                    delay_seconds=pipeline_input.activity_delay_seconds,
-                ),
-                start_to_close_timeout=timedelta(seconds=activity_timeout),
-                heartbeat_timeout=timedelta(seconds=2),
-                retry_policy=retry_policy,
-            )
-            for candidate in pipeline_input.candidates
-        ]
-        scores = list(await asyncio.gather(*score_calls))
-        scores.sort(key=lambda item: item.candidate)
-        self._state.completed_scores = scores
+        self._state.best_candidate = best.prompt
 
-        best = max(scores, key=lambda item: (item.score, item.candidate))
-        self._state.best_candidate = best.candidate
-        self._state.best_score = best.score
-
-        if best.score < pipeline_input.promotion_threshold:
-            return await self._roll_back(
-                pipeline_input,
-                scores,
-                "score gate failed",
-            )
+        baseline_test = await self._score(pipeline_input, BASELINE, "test")
+        candidate_test = await self._score(pipeline_input, best.prompt, "test")
+        self._state.best_score = candidate_test.accuracy
+        gain = candidate_test.correct - baseline_test.correct
+        if (
+            gain <= 0
+            or gain < Fraction(str(pipeline_input.min_gain)) * candidate_test.total
+        ):
+            return await self._roll_back("score gate failed")
 
         self._state.phase = "awaiting_approval"
         try:
@@ -79,60 +69,85 @@ class EvalPromotionWorkflow:
                 lambda: self._state.approval is not None,
                 timeout=timedelta(seconds=pipeline_input.approval_timeout_seconds),
             )
-        except asyncio.TimeoutError:
-            return await self._roll_back(
-                pipeline_input,
-                scores,
-                "approval timed out",
-            )
+        except TimeoutError:
+            return await self._roll_back("approval timed out")
 
         if self._state.approval is not True:
-            return await self._roll_back(
-                pipeline_input,
-                scores,
-                "human rejected promotion",
-            )
+            return await self._roll_back("human rejected promotion")
 
         self._state.phase = "promoting"
         checkpoint = await workflow.execute_activity(
             promote_checkpoint,
-            PromotionRequest(candidate=best.candidate, score=best.score),
+            PromotionRequest(
+                name=best.prompt,
+                prompt=pipeline_input.prompts[best.prompt],
+                scores=self._state.completed_scores,
+                model=candidate_test.model,
+                dataset_hash=pipeline_input.dataset_hash,
+                workflow_id=workflow.info().workflow_id,
+                run_id=workflow.info().run_id,
+            ),
             start_to_close_timeout=timedelta(seconds=10),
             retry_policy=RetryPolicy(maximum_attempts=3),
         )
-        self._state.phase = "complete"
-        self._state.decision = "promoted"
-        return PipelineResult(
-            action="promoted",
-            checkpoint=checkpoint,
-            best_candidate=best.candidate,
-            best_score=best.score,
-            reason="score gate passed and a human approved promotion",
-            scores=scores,
+        return self._finish(
+            "promoted", checkpoint, "score gate passed and a human approved promotion"
         )
 
-    async def _roll_back(
-        self,
-        pipeline_input: PipelineInput,
-        scores: list[CandidateScore],
-        reason: str,
-    ) -> PipelineResult:
+    async def _score(
+        self, pipeline_input: PipelineInput, name: str, split: str
+    ) -> PromptScore:
+        ids = pipeline_input.example_ids[split]
+        correct = 0
+        predictions = {}
+        scores = self._state.completed_scores
+        model = scores[0].model if scores else ""
+        for start in range(0, len(ids), BATCH_SIZE):
+            batch = await workflow.execute_activity(
+                score_batch,
+                ScoreRequest(
+                    pipeline_input.prompts[name],
+                    split,
+                    ids[start : start + BATCH_SIZE],
+                    pipeline_input.dataset_hash,
+                    pipeline_input.model,
+                ),
+                activity_id=f"{split}:{name}:{start // BATCH_SIZE}",
+                start_to_close_timeout=timedelta(minutes=5),
+                heartbeat_timeout=timedelta(seconds=35),
+                retry_policy=RetryPolicy(maximum_attempts=6),
+            )
+            if model and model != batch.model:
+                raise ApplicationError(
+                    "Model changed during evaluation", non_retryable=True
+                )
+            model = batch.model
+            correct += batch.correct
+            predictions.update(batch.predictions)
+        score = PromptScore(name, split, correct, len(ids), predictions, model)
+        scores.append(score)
+        return score
+
+    async def _roll_back(self, reason: str) -> PipelineResult:
         self._state.phase = "rolling_back"
         checkpoint = await workflow.execute_activity(
             rollback,
-            RollbackRequest(previous_best=pipeline_input.previous_best, reason=reason),
+            RollbackRequest(reason=reason),
             start_to_close_timeout=timedelta(seconds=10),
             retry_policy=RetryPolicy(maximum_attempts=3),
         )
+        return self._finish("rolled_back", checkpoint, reason)
+
+    def _finish(self, action: str, checkpoint: str, reason: str) -> PipelineResult:
         self._state.phase = "complete"
-        self._state.decision = "rolled_back"
+        self._state.decision = action
         return PipelineResult(
-            action="rolled_back",
+            action=action,
             checkpoint=checkpoint,
             best_candidate=self._state.best_candidate,
             best_score=self._state.best_score,
             reason=reason,
-            scores=scores,
+            scores=self._state.completed_scores,
         )
 
     @workflow.signal(name="approval")
@@ -145,17 +160,30 @@ class EvalPromotionWorkflow:
 
     @staticmethod
     def _validate(pipeline_input: PipelineInput) -> None:
-        if not pipeline_input.candidates:
-            raise ValueError("At least one candidate is required")
-        if len(set(pipeline_input.candidates)) != len(pipeline_input.candidates):
-            raise ValueError("Candidate strings must be unique")
-        if not 0 <= pipeline_input.promotion_threshold <= 1:
-            raise ValueError("The promotion threshold must be between 0 and 1")
-        if not 0 <= pipeline_input.flakiness_rate <= 1:
-            raise ValueError("The flakiness rate must be between 0 and 1")
+        if BASELINE not in pipeline_input.prompts or len(pipeline_input.prompts) < 2:
+            raise ApplicationError(
+                "A baseline and a candidate are required", non_retryable=True
+            )
+        if not 0 <= pipeline_input.min_gain <= 1:
+            raise ApplicationError(
+                "min_gain must be between 0 and 1", non_retryable=True
+            )
         if pipeline_input.approval_timeout_seconds <= 0:
-            raise ValueError("The approval timeout must be positive")
-        if pipeline_input.activity_delay_seconds < 0:
-            raise ValueError("The activity delay cannot be negative")
-        if pipeline_input.max_activity_attempts < 1:
-            raise ValueError("The maximum activity attempts must be positive")
+            raise ApplicationError(
+                "Approval timeout must be positive", non_retryable=True
+            )
+        seen = set()
+        for split in SPLITS:
+            ids = pipeline_input.example_ids.get(split, [])
+            unique = set(ids)
+            if (
+                not ids
+                or len(ids) % BATCH_SIZE
+                or len(unique) != len(ids)
+                or seen & unique
+            ):
+                raise ApplicationError(
+                    "Splits must have disjoint, unique IDs in full batches",
+                    non_retryable=True,
+                )
+            seen.update(unique)

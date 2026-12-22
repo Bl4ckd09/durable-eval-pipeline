@@ -4,46 +4,67 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-
 TASK_QUEUE = "durable-eval-pipeline"
+BATCH_SIZE = 10
+BASELINE = "baseline"
+SPLITS = ("dev", "test")
 
 
 @dataclass
 class PipelineInput:
     """Configuration for one evaluation and promotion run."""
 
-    candidates: list[str]
-    promotion_threshold: float
-    flakiness_rate: float
-    previous_best: str = "stable-v1"
+    prompts: dict[str, str]
+    dataset_hash: str
+    example_ids: dict[str, list[str]]
+    min_gain: float = 0.05
     approval_timeout_seconds: int = 300
-    activity_delay_seconds: float = 3.0
-    max_activity_attempts: int = 6
+    model: str = "local"
 
 
 @dataclass
 class ScoreRequest:
-    candidate: str
-    flakiness_rate: float
-    delay_seconds: float
+    prompt: str
+    split: str
+    example_ids: list[str]
+    dataset_hash: str
+    model: str = "local"
 
 
 @dataclass
-class CandidateScore:
-    candidate: str
-    score: float
-    attempt: int
+class BatchScore:
+    correct: int
+    predictions: dict[str, str | None]
+    model: str
+
+
+@dataclass
+class PromptScore:
+    prompt: str
+    split: str
+    correct: int
+    total: int
+    predictions: dict[str, str | None]
+    model: str
+
+    @property
+    def accuracy(self) -> float:
+        return self.correct / self.total
 
 
 @dataclass
 class PromotionRequest:
-    candidate: str
-    score: float
+    name: str
+    prompt: str
+    scores: list[PromptScore]
+    model: str
+    dataset_hash: str
+    workflow_id: str
+    run_id: str
 
 
 @dataclass
 class RollbackRequest:
-    previous_best: str
     reason: str
 
 
@@ -51,10 +72,10 @@ class RollbackRequest:
 class PipelineState:
     phase: str = "created"
     total_candidates: int = 0
-    completed_scores: list[CandidateScore] = field(default_factory=list)
+    completed_scores: list[PromptScore] = field(default_factory=list)
     best_candidate: str | None = None
     best_score: float | None = None
-    promotion_threshold: float | None = None
+    min_gain: float | None = None
     approval: bool | None = None
     decision: str | None = None
 
@@ -66,5 +87,4 @@ class PipelineResult:
     best_candidate: str | None
     best_score: float | None
     reason: str
-    scores: list[CandidateScore] = field(default_factory=list)
-
+    scores: list[PromptScore] = field(default_factory=list)

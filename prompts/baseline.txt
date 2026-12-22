@@ -1,0 +1,2 @@
+Classify the customer's banking message. Return exactly one of these labels and nothing else:
+card_arrival, card_delivery_estimate, lost_or_stolen_card, compromised_card, card_payment_not_recognised, card_not_working, contactless_not_working, activate_my_card

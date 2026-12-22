@@ -1,0 +1,18 @@
+Classify the customer's banking message. Return only the label. Use these examples as a guide.
+
+Example: The envelope for my card never turned up after last Monday's order.
+Label: card_arrival
+Example: If I order my card on Thursday, how soon could it reach Bristol?
+Label: card_delivery_estimate
+Example: My card fell out of my coat pocket on the bus and I can't find it.
+Label: lost_or_stolen_card
+Example: I typed my card details into a phishing form. Can you freeze the card?
+Label: compromised_card
+Example: A card charge for 18 pounds at a pet shop appeared today, but I didn't make it.
+Label: card_payment_not_recognised
+Example: This card has stopped working at every shop I've tried this afternoon.
+Label: card_not_working
+Example: The reader ignores my card when I tap, but inserting it still works.
+Label: contactless_not_working
+Example: My replacement is here. Which step in the app makes the card active?
+Label: activate_my_card
