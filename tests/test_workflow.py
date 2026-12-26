@@ -12,7 +12,7 @@ import httpx
 import pytest
 from temporalio import activity
 from temporalio.api.enums.v1 import RetryState
-from temporalio.client import WorkflowFailureError
+from temporalio.client import WorkflowFailureError, WorkflowUpdateFailedError
 from temporalio.testing import ActivityEnvironment, WorkflowEnvironment
 from temporalio.worker import Worker
 
@@ -189,7 +189,15 @@ def test_evaluation_outcomes(
             if approval is not None or mode == "timeout":
                 await await_approval(handle)
             if approval is not None:
-                await handle.signal(EvalPromotionWorkflow.approval, approval)
+                state = await handle.query(EvalPromotionWorkflow.current_state)
+                assert state.review_id
+                with pytest.raises(WorkflowUpdateFailedError):
+                    await handle.execute_update(
+                        EvalPromotionWorkflow.approval, args=["previous-run", True]
+                    )
+                assert await handle.execute_update(
+                    EvalPromotionWorkflow.approval, args=[state.review_id, approval]
+                )
             return await handle.result()
 
     result = asyncio.run(run())
@@ -306,5 +314,25 @@ def test_promotion_is_idempotent(scenario, tmp_path):
         await environment.run(activities.promote_checkpoint, later)
         await environment.run(activities.promote_checkpoint, request)
         assert (tmp_path / "prompt.txt").read_text() == later.prompt
+
+    asyncio.run(run())
+
+
+def test_decision_must_match_pending_review_once():
+    async def run():
+        machine = EvalPromotionWorkflow()
+        state = machine.current_state()
+        state.phase = "scoring"
+        state.review_id = "current"
+        with pytest.raises(ValueError):
+            machine.validate_approval("current", True)
+        assert not await machine.approval("current", True)
+        state.phase = "awaiting_approval"
+        assert not await machine.approval("old", True)
+        assert not await machine.approval("current", "false")
+        assert state.approval is None
+        assert await machine.approval("current", False)
+        assert not await machine.approval("current", True)
+        assert state.approval is False
 
     asyncio.run(run())

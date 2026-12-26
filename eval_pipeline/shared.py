@@ -76,6 +76,7 @@ class PipelineState:
     best_candidate: str | None = None
     best_score: float | None = None
     min_gain: float | None = None
+    review_id: str | None = None
     approval: bool | None = None
     decision: str | None = None
 

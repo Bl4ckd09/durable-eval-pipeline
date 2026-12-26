@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+from dataclasses import asdict
 from datetime import timedelta
 from fractions import Fraction
 
@@ -63,6 +66,17 @@ class EvalPromotionWorkflow:
         ):
             return await self._roll_back("score gate failed")
 
+        # A copied approval command must not apply to a later run of the same ID.
+        review = {
+            "run": workflow.info().run_id,
+            "candidate": best.prompt,
+            "prompt": pipeline_input.prompts[best.prompt],
+            "dataset": pipeline_input.dataset_hash,
+            "scores": [asdict(score) for score in self._state.completed_scores],
+        }
+        self._state.review_id = hashlib.sha256(
+            json.dumps(review, sort_keys=True).encode()
+        ).hexdigest()
         self._state.phase = "awaiting_approval"
         try:
             await workflow.wait_condition(
@@ -71,6 +85,9 @@ class EvalPromotionWorkflow:
             )
         except TimeoutError:
             return await self._roll_back("approval timed out")
+
+        finally:
+            self._state.review_id = None
 
         if self._state.approval is not True:
             return await self._roll_back("human rejected promotion")
@@ -151,8 +168,35 @@ class EvalPromotionWorkflow:
         )
 
     @workflow.signal(name="approval")
-    async def approval(self, approved: bool) -> None:
+    async def legacy_approval(self, approved: bool) -> None:
+        # Only replay decisions recorded before this patch. New signals cannot
+        # approve anything without the run-specific review identifier.
+        if not workflow.patched("bound-review-v1"):
+            self._state.approval = approved
+
+    @workflow.update(name="review")
+    async def approval(self, review_id: str, approved: bool) -> bool:
+        if not self._can_review(review_id, approved):
+            return False
         self._state.approval = approved
+        return True
+
+    def _can_review(self, review_id: str, approved: bool) -> bool:
+        state = self._state
+        return not (
+            state.phase != "awaiting_approval"
+            or state.approval is not None
+            or not state.review_id
+            or review_id != state.review_id
+            or type(approved) is not bool
+        )
+
+    @approval.validator
+    def validate_approval(self, review_id: str, approved: bool) -> None:
+        # Validation happens before acceptance. The handler rechecks because
+        # another decision may have completed since validation.
+        if not self._can_review(review_id, approved):
+            raise ValueError("No matching pending review")
 
     @workflow.query(name="current_state")
     def current_state(self) -> PipelineState:

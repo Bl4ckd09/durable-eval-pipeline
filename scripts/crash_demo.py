@@ -199,9 +199,13 @@ async def approve_and_wait(handle, worker):
                     raise
             else:
                 if state.phase == "awaiting_approval":
-                    await handle.signal(
-                        EvalPromotionWorkflow.approval, True, rpc_timeout=RPC_TIMEOUT
+                    accepted = await handle.execute_update(
+                        EvalPromotionWorkflow.approval,
+                        args=[state.review_id, True],
+                        rpc_timeout=RPC_TIMEOUT,
                     )
+                    if not accepted:
+                        raise RuntimeError("Review was no longer pending")
                     return await handle.result()
             await asyncio.sleep(0.5)
 
