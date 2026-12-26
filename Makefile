@@ -21,8 +21,9 @@ run:
 	uv run --locked python -m eval_pipeline.starter
 
 approve:
+	@test -n '$(REVIEW_ID)' || (echo 'Use the REVIEW_ID shown after evaluation' && exit 2)
 	@test -n '$(WORKFLOW_ID)' || (echo 'Set WORKFLOW_ID=<id>' && exit 2)
-	@uv run --locked python -m eval_pipeline.approve '$(WORKFLOW_ID)' '$(DECISION)'
+	@uv run --locked python -m eval_pipeline.approve '$(WORKFLOW_ID)' '$(DECISION)' '$(REVIEW_ID)'
 
 test:
 	uv run --locked pytest -q

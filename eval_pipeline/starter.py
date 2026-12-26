@@ -74,8 +74,8 @@ async def main() -> None:
             previous_state = state_json
             if state.phase == "awaiting_approval":
                 print(
-                    "Signal with: "
-                    f"make approve WORKFLOW_ID={workflow_id} DECISION=approve",
+                    "Record a decision with "
+                    f"make approve WORKFLOW_ID={workflow_id} DECISION=approve REVIEW_ID={state.review_id}",
                     flush=True,
                 )
 
